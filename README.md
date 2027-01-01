@@ -1,46 +1,94 @@
-# PY2IPYNB
+# 🐍 PY2IPYNB – Python to Jupyter Notebook Converter
 
-**Bulk Python to Jupyter Notebook Converter**
+\<p align="center">   \<strong>Convert Python scripts into Jupyter Notebooks — Easily, Quickly, and Securely.\</strong> \</p>
 
-A static, browser-based tool for converting multiple `.py` files into valid Jupyter Notebook v4 files. File reading, notebook creation, and ZIP generation happen in your browser. Python code is never executed or uploaded.
+\<p align="center">   \<a href="[https://py2ipynb.vercel.app/](https://py2ipynb.vercel.app/)">🚀 Live Demo\</a> |   \<a href="[https://github.com/inturi-teja/PY2IPYNB](https://github.com/inturi-teja/PY2IPYNB)">💻 GitHub Repository\</a> \</p>
 
-## Run locally
+---
 
-1. Open `index.html` in a modern browser.
-2. Add or drop one or more `.py` files.
-3. Choose a filename format and whether to split on `# %%` cell markers.
-4. Select **Convert to notebooks**, then download notebooks individually or as a ZIP.
+## 📌 About the Project
 
-No build step, backend, package installation, or API key is needed. The page loads JSZip 3.10.1 from cdnjs to create ZIP files, so an internet connection is needed for the ZIP feature. Individual conversions and notebook downloads work locally without a server.
+**PY2IPYNB** is a browser-based developer tool designed to convert Python (`.py`) files into Jupyter Notebook (`.ipynb`) files quickly and effortlessly.
 
-Alternatively, serve this folder with any static file server, for example:
+Whether you have a single Python script or multiple programs, PY2IPYNB makes the conversion process simple. Upload your files, customize the notebook filenames, and download your converted notebooks individually or together in a ZIP file.
 
-```powershell
-cd C:\Users\Teja Inturi\PY2IPYNB
-python -m http.server 8000
-```
+The entire conversion process takes place locally in your browser, ensuring that your Python files remain private and secure.
 
-Then open `http://localhost:8000`.
+## ✨ Features
 
-## Deploy on Vercel
+- **Bulk Conversion:** Convert multiple Python files into Jupyter Notebooks simultaneously.
+- **Client-Side Processing:** Files are processed locally without uploading them to an external server.
+- **Multiple Naming Options:**
+  - Original Filename – `script.ipynb`
+  - Automatic Numbering – `01.ipynb`
+  - Number + Fixed Value – `01_100.ipynb`
+  - Custom Prefix + Number – `Program_01.ipynb`
+- **Live Filename Preview:** Preview generated notebook filenames before conversion.
+- **Cell Splitting:** Convert `# %% [markdown]` markers into Markdown cells.
+- **ZIP Download:** Download all converted notebooks together in a single ZIP file.
+- **Individual Downloads:** Download converted notebooks separately.
+- **Jupyter Notebook v4:** Generates notebooks in the standard `.ipynb` format.
+- **No Code Execution:** Converts Python source code without executing it.
+- **Privacy Focused:** Your source files stay on your device.
 
-This is a static site; it needs no build command or server functions.
+## ⚙️ How It Works
 
-1. Push this repository to GitHub and import it in Vercel.
-2. Leave **Root Directory** at `.` (the repository root).
-3. Choose **Other** as the framework preset, leave the build command empty, and set the output directory to `.`.
-4. Deploy. Vercel serves `index.html` from the site root.
+1. Visit the PY2IPYNB website.
+2. Upload one or multiple `.py` files.
+3. Select your preferred filename format.
+4. Configure numbering or custom prefixes if needed.
+5. Enable cell splitting if your scripts contain cell markers.
+6. Preview the generated filenames.
+7. Click **Convert to Notebooks**.
+8. Download individual notebooks or all converted files as a ZIP.
 
-If the repository is already connected to Vercel, pushing the branch creates a Preview Deployment. To make it the production site, select the desired production branch in Vercel's project settings and promote or redeploy it there.
+## 🛠️ Tech Stack
 
-## Features
+- **HTML5** – Website structure.
+- **CSS3** – Styling and responsive interface.
+- **JavaScript** – Conversion logic and browser interactions.
+- **Jupyter Notebook Format** – Generated `.ipynb` files.
+- **Vercel** – Website deployment.
 
-- Bulk upload via file picker or drag and drop; remove one file or clear the queue.
-- Rejects non-Python files and files larger than 25 MB; reports duplicate uploads instead of silently adding them.
-- Four filename formats, with starting number, zero padding, prefix, fixed value, and separator controls where applicable. Name collisions are made unique instead of overwriting notebook files.
-- By default, `# %%` starts a code cell and `# %% [markdown]` starts a Markdown cell. Comment prefixes are removed from Markdown cell text. Disable **Split on cell markers** to preserve the entire source as one code cell.
-- Empty Python files produce a valid notebook with an empty code cell. Read/conversion failures are listed by filename and do not prevent other files from being converted.
-- Individual `.ipynb` downloads and a dated ZIP containing every successfully generated notebook.
-- Jupyter Notebook format 4 metadata, null execution counts, and empty outputs. No Python code is executed.
+## 🎯 Why I Built This Project
 
-The converter supports UTF-8 source files (including Unicode). Source files remain in the browser's local memory and are not sent to any server.
+While working with Python programs, converting multiple `.py` files into Jupyter Notebook format can become repetitive and time-consuming.
+
+I built **PY2IPYNB** to solve this problem by creating a simple tool that automates the conversion process.
+
+The main objectives were to:
+
+- Simplify Python-to-Notebook conversion.
+- Save time when handling multiple Python programs.
+- Provide flexible notebook naming options.
+- Maintain user privacy through local processing.
+- Make the tool accessible without requiring software installation.
+
+## 🚀 Future Improvements
+
+- Support additional notebook cell formats.
+- Improve notebook preview functionality.
+- Introduce more filename customization options.
+- Enhance the user interface and overall experience.
+
+## 🔗 Project Links
+
+| Resource             | Link                                                         |
+| -------------------- | ------------------------------------------------------------ |
+| 🚀 Live Website      | [PY2IPYNB](https://py2ipynb.vercel.app/)                     |
+| 💻 GitHub Repository | [PY2IPYNB – GitHub](https://github.com/inturi-teja/PY2IPYNB) |
+
+---
+
+## 👨‍💻 Developer
+
+**Teja Inturi**
+
+\<p align="center">
+&#x20; Made with ❤️ for Python Developers
+\</p>
+
+\<p align="center">
+&#x20; \<strong>PY2IPYNB\</strong>\<br/>
+&#x20; Python Files In. Notebooks Out.
+\</p>
