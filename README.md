@@ -1,8 +1,8 @@
 # 🐍 PY2IPYNB – Python to Jupyter Notebook Converter
 
-\<p align="center">   \<strong>Convert Python scripts into Jupyter Notebooks — Easily, Quickly, and Securely.\</strong> \</p>
+**Convert Python scripts into Jupyter Notebooks — Easily, Quickly, and Securely.**
 
-\<p align="center">   \<a href="[https://py2ipynb.vercel.app/](https://py2ipynb.vercel.app/)">🚀 Live Demo\</a> |   \<a href="[https://github.com/inturi-teja/PY2IPYNB](https://github.com/inturi-teja/PY2IPYNB)">💻 GitHub Repository\</a> \</p>
+🚀 [Live Demo](https://py2ipynb.vercel.app/) | 💻 [GitHub Repository](https://github.com/inturi-teja/PY2IPYNB)
 
 ---
 
@@ -44,11 +44,13 @@ The entire conversion process takes place locally in your browser, ensuring that
 
 ## 🛠️ Tech Stack
 
-- **HTML5** – Website structure.
-- **CSS3** – Styling and responsive interface.
-- **JavaScript** – Conversion logic and browser interactions.
-- **Jupyter Notebook Format** – Generated `.ipynb` files.
-- **Vercel** – Website deployment.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive interface |
+| JavaScript | Conversion logic and browser interactions |
+| Jupyter Notebook Format | Generated `.ipynb` files |
+| Vercel | Website deployment |
 
 ## 🎯 Why I Built This Project
 
@@ -73,10 +75,8 @@ The main objectives were to:
 
 ## 🔗 Project Links
 
-| Resource             | Link                                                         |
-| -------------------- | ------------------------------------------------------------ |
-| 🚀 Live Website      | [PY2IPYNB](https://py2ipynb.vercel.app/)                     |
-| 💻 GitHub Repository | [PY2IPYNB – GitHub](https://github.com/inturi-teja/PY2IPYNB) |
+- 🚀 **Live Website:** [PY2IPYNB](https://py2ipynb.vercel.app/)
+- 💻 **GitHub Repository:** [inturi-teja/PY2IPYNB](https://github.com/inturi-teja/PY2IPYNB)
 
 ---
 
@@ -84,11 +84,6 @@ The main objectives were to:
 
 **Teja Inturi**
 
-\<p align="center">
-&#x20; Made with ❤️ for Python Developers
-\</p>
+Made with ❤️ for Python Developers.
 
-\<p align="center">
-&#x20; \<strong>PY2IPYNB\</strong>\<br/>
-&#x20; Python Files In. Notebooks Out.
-\</p>
+**PY2IPYNB** — *Python Files In. Notebooks Out.*
