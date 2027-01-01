@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d18">
+    <meta
+      name="description"
+      content="Convert Python files into Jupyter notebooks locally in your browser."
+    >
+    <title>PY2IPYNB — Bulk Python to Jupyter Notebook Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PY2IPYNB home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="4" width="21" height="24" rx="5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M11 11h9M11 16h6M11 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m22 21 3 3 5-6" stroke="#7C78FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">PY2IPYNB</span>
+        </a>
+        <div class="local-badge"><span></span> 100% local processing</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DEVELOPER TOOLKIT <span class="eyebrow-line"></span></div>
+          <h1>Python files in.<br><span>Notebooks out.</span></h1>
+          <p>Batch convert your <code>.py</code> scripts into clean, ready-to-run Jupyter notebooks — right in your browser.</p>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel source-panel" aria-labelledby="source-title">
+            <div class="panel-heading">
+              <div>
+                <div class="step-label"><span class="step-number">01</span> SOURCE FILES</div>
+                <h2 id="source-title">Add Python files</h2>
+              </div>
+              <span class="count-pill" id="file-count">0 files</span>
+            </div>
+
+            <label class="dropzone" id="dropzone" for="file-input">
+              <input id="file-input" type="file" accept=".py,text/x-python,text/plain" multiple>
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="drop-title">Drop your <strong>.py</strong> files here</span>
+              <span class="drop-subtitle">or <span>browse files</span> from your device</span>
+              <span class="drop-footnote">Multiple files · up to 25 MB each · never uploaded</span>
+            </label>
+
+            <div class="file-list-header">
+              <span>UPLOAD QUEUE</span>
+              <button class="text-button" id="clear-files" type="button" disabled>Clear all</button>
+            </div>
+            <div class="file-list" id="file-list">
+              <div class="empty-files" id="empty-files">
+                <span class="empty-file-icon" aria-hidden="true">⌁</span>
+                Your Python files will appear here
+              </div>
+            </div>
+            <p class="privacy-note"><span aria-hidden="true">◈</span> Your code stays on this device. Nothing is sent to a server.</p>
+          </section>
+
+          <section class="panel settings-panel" aria-labelledby="settings-title">
+            <div class="panel-heading">
+              <div>
+                <div class="step-label"><span class="step-number">02</span> OUTPUT SETTINGS</div>
+                <h2 id="settings-title">Choose a filename format</h2>
+              </div>
+            </div>
+
+            <fieldset class="format-options">
+              <legend class="visually-hidden">Notebook filename format</legend>
+              <label class="format-option selected" data-format-card="original">
+                <input type="radio" name="format" value="original" checked>
+                <span class="radio-indicator"></span>
+                <span class="format-copy"><strong>Original filename</strong><small>Keep each script's name</small></span>
+                <code class="format-example">script.ipynb</code>
+              </label>
+              <label class="format-option" data-format-card="number">
+                <input type="radio" name="format" value="number">
+                <span class="radio-indicator"></span>
+                <span class="format-copy"><strong>Automatic numbering</strong><small>Sequential notebook names</small></span>
+                <code class="format-example">01.ipynb</code>
+              </label>
+              <label class="format-option" data-format-card="fixed">
+                <input type="radio" name="format" value="fixed">
+                <span class="radio-indicator"></span>
+                <span class="format-copy"><strong>Number + fixed value</strong><small>Combine a sequence and value</small></span>
+                <code class="format-example">01_100.ipynb</code>
+              </label>
+              <label class="format-option" data-format-card="prefix">
+                <input type="radio" name="format" value="prefix">
+                <span class="radio-indicator"></span>
+                <span class="format-copy"><strong>Custom prefix + number</strong><small>Add a label to each notebook</small></span>
+                <code class="format-example">Program_01.ipynb</code>
+              </label>
+            </fieldset>
+
+            <div class="format-controls" id="number-controls" hidden>
+              <label class="field">
+                <span>Starting number</span>
+                <input id="number-start" type="number" min="0" step="1" value="1">
+              </label>
+              <label class="field">
+                <span>Number of digits</span>
+                <input id="number-digits" type="number" min="1" max="12" step="1" value="2">
+              </label>
+            </div>
+            <div class="format-controls" id="fixed-controls" hidden>
+              <label class="field">
+                <span>Starting number</span>
+                <input id="fixed-start" type="number" min="0" step="1" value="1">
+              </label>
+              <label class="field">
+                <span>Number of digits</span>
+                <input id="fixed-digits" type="number" min="1" max="12" step="1" value="2">
+              </label>
+              <label class="field">
+                <span>Fixed value</span>
+                <input id="fixed-value" type="text" value="100" maxlength="60">
+              </label>
+              <label class="field">
+                <span>Separator</span>
+                <input id="fixed-separator" type="text" value="_" maxlength="12">
+              </label>
+            </div>
+            <div class="format-controls" id="prefix-controls" hidden>
+              <label class="field">
+                <span>Prefix</span>
+                <input id="prefix-value" type="text" value="Program" maxlength="60">
+              </label>
+              <label class="field">
+                <span>Starting number</span>
+                <input id="prefix-start" type="number" min="0" step="1" value="1">
+              </label>
+              <label class="field">
+                <span>Number of digits</span>
+                <input id="prefix-digits" type="number" min="1" max="12" step="1" value="2">
+              </label>
+              <label class="field">
+                <span>Separator</span>
+                <input id="prefix-separator" type="text" value="_" maxlength="12">
+              </label>
+            </div>
+
+            <div class="preview-box">
+              <div class="preview-caption"><span class="preview-spark">✳</span> LIVE PREVIEW</div>
+              <code id="filename-preview">script.ipynb</code>
+              <span class="preview-index" id="preview-index">1 of 1</span>
+            </div>
+
+            <div class="cell-setting">
+              <label class="toggle" for="split-cells">
+                <input id="split-cells" type="checkbox" checked>
+                <span class="toggle-track"></span>
+              </label>
+              <span class="cell-copy"><strong>Split on cell markers</strong><small>Turn <code># %% [markdown]</code> sections into Markdown cells</small></span>
+            </div>
+
+            <button class="primary-button" id="convert-button" type="button" disabled>
+              <span>Convert to notebooks</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="progress-area" id="progress-area" hidden>
+              <div class="progress-meta"><span id="progress-message">Preparing conversion…</span><span id="progress-count">0 / 0</span></div>
+              <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel results-panel" id="results-panel" aria-labelledby="results-title" hidden>
+          <div class="panel-heading results-heading">
+            <div>
+              <div class="step-label"><span class="step-number step-number-done">03</span> CONVERSION RESULTS</div>
+              <h2 id="results-title">Your notebooks</h2>
+            </div>
+            <button class="zip-button" id="download-zip" type="button" disabled>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 13v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download all as ZIP
+            </button>
+          </div>
+          <div class="result-summary" id="result-summary" role="status"></div>
+          <div class="result-list" id="result-list"></div>
+        </section>
+
+        <section class="activity" aria-label="Activity log">
+          <span class="activity-dot"></span>
+          <p id="activity-message" role="status" aria-live="polite">Ready when you are. Add one or more Python files to get started.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>NOTEBOOK FORGE <span class="footer-separator">/</span> BUILT FOR YOUR WORKFLOW</span>
+        <span>Jupyter Notebook format v4 <span class="footer-separator">·</span> No code execution</span>
+      </footer>
+    </div>
+  </body>
+</html>
